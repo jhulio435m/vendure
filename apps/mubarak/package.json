@@ -1,0 +1,48 @@
+{
+  "name": "mubarak-backend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "ts-node src/index.ts",
+    "build": "tsc",
+    "seed": "ts-node src/seed.ts",
+    "test:e2e": "node scripts/marketplace-e2e.mjs",
+    "worker": "ts-node src/index-worker.ts",
+    "start": "node dist/index.js",
+    "start:worker": "node dist/index-worker.js",
+    "setup:demo": "node scripts/setup-demo.mjs",
+    "build:dashboard": "vite build",
+    "init:local": "node scripts/init-local.mjs && node scripts/postgres-local.mjs",
+    "db:start": "node scripts/postgres-local.mjs",
+    "db:stop": "pg_ctl -D var/postgres stop",
+    "backup": "node scripts/backup-local.mjs"
+  },
+  "dependencies": {
+    "@vendure/asset-server-plugin": "3.8.2",
+    "@vendure/common": "3.8.2",
+    "@vendure/core": "3.8.2",
+    "@vendure/dashboard": "3.8.2",
+    "@vendure/email-plugin": "^3.8.2",
+    "better-sqlite3": "12.11.1",
+    "dotenv": "18.0.9",
+    "graphql-tag": "^2.12.6",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "ts-node": "10.9.2",
+    "typescript": "5.8.2",
+    "vite": "7.3.7"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.11.1": true,
+    "bcrypt@6.0.0": true,
+    "re2@1.23.3": true,
+    "esbuild@0.25.12": true,
+    "esbuild@0.28.2": true,
+    "@apollo/protobufjs@1.2.8": true
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}

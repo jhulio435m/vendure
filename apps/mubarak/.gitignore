@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+var/
+src/gql/
+!package-lock.json
