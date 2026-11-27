@@ -1,0 +1,1452 @@
+[
+ {
+  "slug": "casaca-taslan-con-forro",
+  "name": "Casaca taslán con forro",
+  "description": "",
+  "price": 9500,
+  "category": "Ropa Para Niños",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "2",
+    "stock": 3
+   },
+   {
+    "size": "4",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 0
+   },
+   {
+    "size": "8",
+    "stock": 4
+   },
+   {
+    "size": "10",
+    "stock": 1
+   },
+   {
+    "size": "12",
+    "stock": 2
+   },
+   {
+    "size": "14",
+    "stock": 3
+   }
+  ]
+ },
+ {
+  "slug": "camisa-a-rayas-manga-larga",
+  "name": "Camisa a rayas manga larga",
+  "description": "",
+  "price": 6500,
+  "category": "Ropa Para Niños",
+  "photo": "camisa-a-rayas-manga-larga.jpg",
+  "sizes": [
+   {
+    "size": "2",
+    "stock": 2
+   },
+   {
+    "size": "4",
+    "stock": 3
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 2
+   },
+   {
+    "size": "10",
+    "stock": 3
+   },
+   {
+    "size": "12",
+    "stock": 2
+   },
+   {
+    "size": "14",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "casaca-jean-manga-franela",
+  "name": "Casaca jean manga franela",
+  "description": "Precio aproximado en catálogo.",
+  "price": 10000,
+  "category": "Ropa Para Niños",
+  "photo": "casaca-jean-manga-franela.jpg",
+  "sizes": [
+   {
+    "size": "4",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 3
+   },
+   {
+    "size": "8",
+    "stock": 2
+   },
+   {
+    "size": "10",
+    "stock": 2
+   },
+   {
+    "size": "12",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "polera-over-franela-nino",
+  "name": "Polera over franela niño",
+  "description": "",
+  "price": 8000,
+  "category": "Ropa Para Niños",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "2",
+    "stock": 2
+   },
+   {
+    "size": "4",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 3
+   },
+   {
+    "size": "8",
+    "stock": 2
+   },
+   {
+    "size": "10",
+    "stock": 2
+   },
+   {
+    "size": "12",
+    "stock": 2
+   }
+  ]
+ },
+ {
+  "slug": "pantalon-dril-semi-pitillo",
+  "name": "Pantalón dril semi pitillo",
+  "description": "",
+  "price": 8000,
+  "category": "Ropa Para Niños",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "2",
+    "stock": 4
+   },
+   {
+    "size": "4",
+    "stock": 3
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 3
+   },
+   {
+    "size": "10",
+    "stock": 2
+   },
+   {
+    "size": "12",
+    "stock": 1
+   },
+   {
+    "size": "14",
+    "stock": 2
+   }
+  ]
+ },
+ {
+  "slug": "casaca-taslan-con-forro-doble",
+  "name": "Casaca taslán con forro doble",
+  "description": "",
+  "price": 12500,
+  "category": "Ropa Para Niños",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "2",
+    "stock": 2
+   },
+   {
+    "size": "4",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 2
+   },
+   {
+    "size": "10",
+    "stock": 1
+   },
+   {
+    "size": "12",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "casaca-franela-nino",
+  "name": "Casaca franela niño",
+  "description": "",
+  "price": 8000,
+  "category": "Ropa Para Niños",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "2",
+    "stock": 3
+   },
+   {
+    "size": "4",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 4
+   },
+   {
+    "size": "8",
+    "stock": 2
+   },
+   {
+    "size": "10",
+    "stock": 2
+   },
+   {
+    "size": "12",
+    "stock": 2
+   },
+   {
+    "size": "14",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "camisaco-drill-con-forro",
+  "name": "Camisaco drill con forro",
+  "description": "",
+  "price": 10000,
+  "category": "Ropa Para Niños",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "4",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 3
+   },
+   {
+    "size": "10",
+    "stock": 2
+   },
+   {
+    "size": "12",
+    "stock": 2
+   }
+  ]
+ },
+ {
+  "slug": "camisaco-corduroy-con-forro",
+  "name": "Camisaco corduroy con forro",
+  "description": "",
+  "price": 8000,
+  "category": "Ropa Para Niños",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "2",
+    "stock": 2
+   },
+   {
+    "size": "4",
+    "stock": 3
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 2
+   },
+   {
+    "size": "10",
+    "stock": 2
+   },
+   {
+    "size": "12",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "camisaco-jean-con-forro",
+  "name": "Camisaco jean con forro",
+  "description": "",
+  "price": 10000,
+  "category": "Ropa Para Niños",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "2",
+    "stock": 1
+   },
+   {
+    "size": "4",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 2
+   },
+   {
+    "size": "10",
+    "stock": 2
+   },
+   {
+    "size": "12",
+    "stock": 2
+   },
+   {
+    "size": "14",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "casaca-taslan-cortaviento",
+  "name": "Casaca taslán cortaviento",
+  "description": "",
+  "price": 9000,
+  "category": "Ropa Para Niños",
+  "photo": "casaca-taslan-cortaviento.jpg",
+  "sizes": [
+   {
+    "size": "2",
+    "stock": 3
+   },
+   {
+    "size": "4",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 3
+   },
+   {
+    "size": "10",
+    "stock": 2
+   },
+   {
+    "size": "12",
+    "stock": 2
+   }
+  ]
+ },
+ {
+  "slug": "pantalon-jean-semi-pitillo",
+  "name": "Pantalón jean semi pitillo",
+  "description": "",
+  "price": 8500,
+  "category": "Ropa Para Niños",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "4",
+    "stock": 3
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 3
+   },
+   {
+    "size": "10",
+    "stock": 2
+   },
+   {
+    "size": "12",
+    "stock": 2
+   },
+   {
+    "size": "14",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "camisa-manga-larga",
+  "name": "Camisa manga larga",
+  "description": "",
+  "price": 6500,
+  "category": "Ropa Para Niños",
+  "photo": "camisa-manga-larga.jpg",
+  "sizes": [
+   {
+    "size": "2",
+    "stock": 2
+   },
+   {
+    "size": "4",
+    "stock": 3
+   },
+   {
+    "size": "6",
+    "stock": 3
+   },
+   {
+    "size": "8",
+    "stock": 2
+   },
+   {
+    "size": "10",
+    "stock": 2
+   },
+   {
+    "size": "12",
+    "stock": 1
+   },
+   {
+    "size": "14",
+    "stock": 2
+   }
+  ]
+ },
+ {
+  "slug": "casaca-taslan-con-forro-nino",
+  "name": "Casaca taslán con forro niño",
+  "description": "",
+  "price": 9500,
+  "category": "Ropa Para Niños",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "4",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 2
+   },
+   {
+    "size": "10",
+    "stock": 2
+   },
+   {
+    "size": "12",
+    "stock": 1
+   },
+   {
+    "size": "14",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "pantalon-nino-con-forro",
+  "name": "Pantalón niño con forro",
+  "description": "",
+  "price": 8000,
+  "category": "Ropa Para Niños",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "2",
+    "stock": 3
+   },
+   {
+    "size": "4",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 2
+   },
+   {
+    "size": "10",
+    "stock": 2
+   },
+   {
+    "size": "12",
+    "stock": 2
+   },
+   {
+    "size": "14",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "pantalon-dril-nina-con-forro",
+  "name": "Pantalón dril niña con forro",
+  "description": "",
+  "price": 6500,
+  "category": "Ropa Para Niñas",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "4",
+    "stock": 3
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 3
+   },
+   {
+    "size": "10",
+    "stock": 2
+   },
+   {
+    "size": "12",
+    "stock": 2
+   },
+   {
+    "size": "14",
+    "stock": 2
+   }
+  ]
+ },
+ {
+  "slug": "pantalon-palazo-nina",
+  "name": "Pantalón palazo niña",
+  "description": "",
+  "price": 8000,
+  "category": "Ropa Para Niñas",
+  "photo": "pantalon-palazo-nina.jpg",
+  "sizes": [
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 3
+   },
+   {
+    "size": "10",
+    "stock": 2
+   },
+   {
+    "size": "12",
+    "stock": 2
+   },
+   {
+    "size": "14",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "conjunto-jean-para-ninas",
+  "name": "Conjunto jean para niñas",
+  "description": "",
+  "price": 12000,
+  "category": "Ropa Para Niñas",
+  "photo": "conjunto-jean-para-ninas.jpg",
+  "sizes": [
+   {
+    "size": "4",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 3
+   },
+   {
+    "size": "8",
+    "stock": 2
+   },
+   {
+    "size": "10",
+    "stock": 2
+   },
+   {
+    "size": "12",
+    "stock": 2
+   },
+   {
+    "size": "14",
+    "stock": 2
+   }
+  ]
+ },
+ {
+  "slug": "campera-dril-con-forro-peluche",
+  "name": "Campera dril con forro peluche",
+  "description": "",
+  "price": 12500,
+  "category": "Ropa Para Niñas",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "4",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 2
+   },
+   {
+    "size": "10",
+    "stock": 2
+   },
+   {
+    "size": "12",
+    "stock": 1
+   },
+   {
+    "size": "14",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "vestido-damita-de-honor",
+  "name": "Vestido Damita de Honor",
+  "description": "Línea Damita Honor Andina · edición especial.",
+  "price": 100,
+  "category": "Vestidos Especiales / Vestidos 3 en 1",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "4",
+    "stock": 1
+   },
+   {
+    "size": "6",
+    "stock": 1
+   },
+   {
+    "size": "8",
+    "stock": 2
+   },
+   {
+    "size": "10",
+    "stock": 1
+   },
+   {
+    "size": "12",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "vestido-huntrix-nina",
+  "name": "Vestido Huntrix Niña",
+  "description": "Vestido 3 en 1.",
+  "price": 15000,
+  "category": "Vestidos Especiales / Vestidos 3 en 1",
+  "photo": "vestido-huntrix-nina.jpg",
+  "sizes": [
+   {
+    "size": "4",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 1
+   },
+   {
+    "size": "10",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "vestido-blanco-damita",
+  "name": "Vestido Blanco Damita",
+  "description": "Vestido 3 en 1.",
+  "price": 15000,
+  "category": "Vestidos Especiales / Vestidos 3 en 1",
+  "photo": "vestido-blanco-damita.jpg",
+  "sizes": [
+   {
+    "size": "4",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 2
+   },
+   {
+    "size": "10",
+    "stock": 1
+   },
+   {
+    "size": "12",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "vestido-ensueno-2-en-1",
+  "name": "Vestido Ensueño 2 en 1",
+  "description": "Set de tres piezas.",
+  "price": 10000,
+  "category": "Vestidos Especiales / Vestidos 3 en 1",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "2",
+    "stock": 1
+   },
+   {
+    "size": "4",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 2
+   },
+   {
+    "size": "10",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "vestido-perla-con-dorado",
+  "name": "Vestido Perla con Dorado",
+  "description": "Precio varía según talla.",
+  "price": 20000,
+  "category": "Vestidos Especiales / Vestidos 3 en 1",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "4",
+    "stock": 1
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 2
+   },
+   {
+    "size": "10",
+    "stock": 1
+   },
+   {
+    "size": "12",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "vestido-rosas",
+  "name": "Vestido Rosas",
+  "description": "Color rosado · set de dos piezas.",
+  "price": 20000,
+  "category": "Vestidos Especiales / Vestidos 3 en 1",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "2",
+    "stock": 2
+   },
+   {
+    "size": "4",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 1
+   },
+   {
+    "size": "10",
+    "stock": 2
+   },
+   {
+    "size": "12",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "vestido-azulino",
+  "name": "Vestido Azulino",
+  "description": "Set de dos piezas: vestido y bolero.",
+  "price": 13000,
+  "category": "Vestidos Especiales / Vestidos 3 en 1",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "2",
+    "stock": 2
+   },
+   {
+    "size": "4",
+    "stock": 3
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 2
+   },
+   {
+    "size": "10",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "vestido-blanco",
+  "name": "Vestido Blanco",
+  "description": "Set de dos piezas: vestido y bolero.",
+  "price": 12500,
+  "category": "Vestidos de Niñas (2-14 años)",
+  "photo": "vestido-blanco.jpg",
+  "sizes": [
+   {
+    "size": "2",
+    "stock": 2
+   },
+   {
+    "size": "4",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 3
+   },
+   {
+    "size": "8",
+    "stock": 2
+   },
+   {
+    "size": "10",
+    "stock": 2
+   },
+   {
+    "size": "12",
+    "stock": 1
+   },
+   {
+    "size": "14",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "vestido-blanco-hojitas",
+  "name": "Vestido Blanco Hojitas",
+  "description": "Set de dos piezas: vestido y bolero.",
+  "price": 12000,
+  "category": "Vestidos de Niñas (2-14 años)",
+  "photo": "vestido-blanco-hojitas.jpg",
+  "sizes": [
+   {
+    "size": "2",
+    "stock": 3
+   },
+   {
+    "size": "4",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 2
+   },
+   {
+    "size": "10",
+    "stock": 1
+   },
+   {
+    "size": "12",
+    "stock": 1
+   },
+   {
+    "size": "14",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "vestido-blanco-organza",
+  "name": "Vestido Blanco Organza",
+  "description": "Set de dos piezas.",
+  "price": 11000,
+  "category": "Vestidos de Niñas (2-14 años)",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "2",
+    "stock": 2
+   },
+   {
+    "size": "4",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 2
+   },
+   {
+    "size": "10",
+    "stock": 2
+   },
+   {
+    "size": "12",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "vestido-mariposa-agua-marina",
+  "name": "Vestido Mariposa Agua Marina",
+  "description": "Set de dos piezas: vestido y bolero.",
+  "price": 12000,
+  "category": "Vestidos de Niñas (2-14 años)",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "2",
+    "stock": 2
+   },
+   {
+    "size": "4",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 1
+   },
+   {
+    "size": "10",
+    "stock": 2
+   },
+   {
+    "size": "12",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "vestido-mariposas",
+  "name": "Vestido Mariposas",
+  "description": "Set de dos piezas: vestido y bolero.",
+  "price": 12000,
+  "category": "Vestidos de Niñas (2-14 años)",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "2",
+    "stock": 2
+   },
+   {
+    "size": "4",
+    "stock": 3
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 2
+   },
+   {
+    "size": "10",
+    "stock": 1
+   },
+   {
+    "size": "12",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "terno-nino-bautizo",
+  "name": "Terno Niño Bautizo",
+  "description": "",
+  "price": 21500,
+  "category": "Ternos Para Niños (0-16 años)",
+  "photo": "terno-nino-bautizo.jpg",
+  "sizes": [
+   {
+    "size": "0",
+    "stock": 1
+   },
+   {
+    "size": "2",
+    "stock": 2
+   },
+   {
+    "size": "4",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 1
+   },
+   {
+    "size": "10",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "terno-nino-bautizo-primera-comunion",
+  "name": "Terno Niño Bautizo primera comunión",
+  "description": "",
+  "price": 25000,
+  "category": "Ternos Para Niños (0-16 años)",
+  "photo": "terno-bautizo-primera-comunion.jpg",
+  "sizes": [
+   {
+    "size": "2",
+    "stock": 2
+   },
+   {
+    "size": "4",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 1
+   },
+   {
+    "size": "8",
+    "stock": 2
+   },
+   {
+    "size": "10",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "terno-para-bautizo-y-promocion",
+  "name": "Terno para Bautizo y Promoción",
+  "description": "Set de 5 piezas.",
+  "price": 23000,
+  "category": "Ternos Para Niños (0-16 años)",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "0",
+    "stock": 1
+   },
+   {
+    "size": "2",
+    "stock": 2
+   },
+   {
+    "size": "4",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 2
+   }
+  ]
+ },
+ {
+  "slug": "terno-nino-matrimonio",
+  "name": "Terno Niño Matrimonio",
+  "description": "",
+  "price": 24500,
+  "category": "Ternos Para Niños (0-16 años)",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "2",
+    "stock": 1
+   },
+   {
+    "size": "4",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 2
+   },
+   {
+    "size": "10",
+    "stock": 1
+   },
+   {
+    "size": "12",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "terno-para-promocion",
+  "name": "Terno para Promoción",
+  "description": "Set de 5 piezas.",
+  "price": 23000,
+  "category": "Ternos Para Niños (0-16 años)",
+  "photo": "terno-para-promocion.jpg",
+  "sizes": [
+   {
+    "size": "2",
+    "stock": 2
+   },
+   {
+    "size": "4",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "terno-nino-promocion",
+  "name": "Terno Niño Promoción",
+  "description": "",
+  "price": 24500,
+  "category": "Ternos Para Niños (0-16 años)",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "2",
+    "stock": 2
+   },
+   {
+    "size": "4",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "8",
+    "stock": 1
+   },
+   {
+    "size": "10",
+    "stock": 2
+   },
+   {
+    "size": "12",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "ropon-de-hilo-tacto-fino",
+  "name": "Ropón de hilo tacto fino",
+  "description": "Set de 4 piezas.",
+  "price": 9000,
+  "category": "Ropa Para Bebés",
+  "photo": "ropon-fino-florcita.jpg",
+  "sizes": [
+   {
+    "size": "RN",
+    "stock": 2
+   },
+   {
+    "size": "3",
+    "stock": 3
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "9",
+    "stock": 1
+   },
+   {
+    "size": "12",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "ropon-de-hilo-tacto-clasico",
+  "name": "Ropón de hilo tacto clásico",
+  "description": "Set de 3 piezas.",
+  "price": 8500,
+  "category": "Ropa Para Bebés",
+  "photo": "ropon-clasico-catalina.jpg",
+  "sizes": [
+   {
+    "size": "RN",
+    "stock": 2
+   },
+   {
+    "size": "3",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "9",
+    "stock": 2
+   },
+   {
+    "size": "12",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "overol-de-hilo-tacto",
+  "name": "Overol de hilo tacto",
+  "description": "Set de 4 piezas.",
+  "price": 9500,
+  "category": "Ropa Para Bebés",
+  "photo": "overol-de-hilo-tacto.jpg",
+  "sizes": [
+   {
+    "size": "RN",
+    "stock": 1
+   },
+   {
+    "size": "3",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "9",
+    "stock": 2
+   },
+   {
+    "size": "12",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "polo-cuello-bebe",
+  "name": "Polo cuello bebé",
+  "description": "Blanco con filo de color.",
+  "price": 4000,
+  "category": "Ropa Para Bebés",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "3",
+    "stock": 3
+   },
+   {
+    "size": "6",
+    "stock": 3
+   },
+   {
+    "size": "9",
+    "stock": 2
+   },
+   {
+    "size": "12",
+    "stock": 2
+   }
+  ]
+ },
+ {
+  "slug": "ajuar-rn-plus-nacional",
+  "name": "Ajuar RN Plus nacional",
+  "description": "Set de 5 piezas.",
+  "price": 7500,
+  "category": "Ropa Para Bebés",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "RN",
+    "stock": 2
+   },
+   {
+    "size": "3",
+    "stock": 3
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "9",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "colcha-de-hilo-tacto-con-forro",
+  "name": "Colcha de hilo tacto con forro",
+  "description": "Colores: blanco, perla, rosado.",
+  "price": 9500,
+  "category": "Ropa Para Bebés",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "Única",
+    "stock": 3
+   }
+  ]
+ },
+ {
+  "slug": "ajuar-5-piezas-clasico-rn",
+  "name": "Ajuar 5 piezas clásico RN",
+  "description": "",
+  "price": 6500,
+  "category": "Ropa Para Bebés",
+  "photo": null,
+  "sizes": [
+   {
+    "size": "RN",
+    "stock": 3
+   },
+   {
+    "size": "3",
+    "stock": 2
+   },
+   {
+    "size": "6",
+    "stock": 2
+   },
+   {
+    "size": "9",
+    "stock": 1
+   }
+  ]
+ },
+ {
+  "slug": "polo-de-algodon-pima",
+  "name": "Polo de algodón pima",
+  "description": "Manga larga.",
+  "price": 3000,
+  "category": "Ropa Para Bebés",
+  "photo": "polo-algodon-pima.jpg",
+  "sizes": [
+   {
+    "size": "RN",
+    "stock": 3
+   },
+   {
+    "size": "3",
+    "stock": 4
+   },
+   {
+    "size": "6",
+    "stock": 3
+   },
+   {
+    "size": "9",
+    "stock": 2
+   },
+   {
+    "size": "12",
+    "stock": 2
+   }
+  ]
+ }
+]

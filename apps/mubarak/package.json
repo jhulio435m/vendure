@@ -16,7 +16,9 @@
     "db:start": "node scripts/postgres-local.mjs",
     "db:stop": "pg_ctl -D var/postgres stop",
     "backup": "node scripts/backup-local.mjs",
-    "setup:kusi": "node scripts/setup-kusi.mjs"
+    "setup:kusi": "node scripts/setup-kusi.mjs",
+    "setup:angibell": "node scripts/setup-angibell.mjs",
+    "import:angibell": "node scripts/import-angibell-catalog.mjs"
   },
   "dependencies": {
     "@vendure/asset-server-plugin": "3.8.2",

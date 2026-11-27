@@ -36,7 +36,12 @@ export const config: VendureConfig = {
     paymentOptions: { paymentMethodHandlers: [] },
     plugins: [
         AssetServerPlugin.init({ route: 'assets', assetUploadDir: path.join(dataDir, 'assets'), assetUrlPrefix: 'http://localhost:3100/assets/' }),
-        DashboardPlugin.init({ route: 'dashboard', appDir: path.resolve('dist/dashboard') }),
+        DashboardPlugin.init({
+            route: 'dashboard',
+            appDir: path.resolve('dist/dashboard'),
+            // Keep the dashboard proxy away from other local Vite projects on port 5173.
+            viteDevServerPort: 43100,
+        }),
         EmailPlugin.init({
             devMode: true, route: 'mailbox', outputPath: path.join(dataDir, 'emails'),
             handlers: defaultEmailHandlers,
