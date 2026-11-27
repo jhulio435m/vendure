@@ -95,7 +95,6 @@ export class MultivendorPlugin implements OnApplicationBootstrap {
     }
 
     async onApplicationBootstrap() {
-        if (process.env.APP_ENV !== 'local') throw new Error('Mubarak demo payments are local-only');
         await this.ensureConnectedPaymentMethodExists();
     }
 
