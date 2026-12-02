@@ -6,6 +6,7 @@ import { EmailPlugin, defaultEmailHandlers, FileBasedTemplateLoader } from '@ven
 import { DashboardPlugin } from '@vendure/dashboard/plugin';
 import { AssetServerPlugin } from '@vendure/asset-server-plugin';
 import { MultivendorPlugin } from './plugins/marketplace/multivendor.plugin';
+import { YapePlugin } from './plugins/yape/yape.plugin';
 
 // local: simulated payments. production: manual payments (Yape/transferencia) confirmed by an admin.
 const appEnv = process.env.APP_ENV;
@@ -66,5 +67,6 @@ export const config: VendureConfig = {
         DefaultJobQueuePlugin.init({ useDatabaseForBuffer: true }),
         DefaultSearchPlugin.init({ bufferUpdates: false, indexStockStatus: true }),
         MultivendorPlugin.init({ platformFeePercent: 0, platformFeeSKU: 'MUBARAK-FEE' }),
+        YapePlugin,
     ],
 };
