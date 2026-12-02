@@ -1,62 +1,92 @@
 {
   "values": [
-    {"code": "bautizo", "name": "Bautizo"},
-    {"code": "primera-comunion", "name": "Primera comunión"},
-    {"code": "matrimonio", "name": "Matrimonio"},
-    {"code": "promocion", "name": "Promoción"},
-    {"code": "cumpleanos", "name": "Cumpleaños y fiestas"},
-    {"code": "recien-nacido", "name": "Recién nacido"},
-    {"code": "dia-a-dia", "name": "Día a día"}
+    {
+      "code": "bautizo",
+      "name": "Bautizo"
+    },
+    {
+      "code": "primera-comunion",
+      "name": "Primera comunión"
+    },
+    {
+      "code": "matrimonio",
+      "name": "Matrimonio"
+    },
+    {
+      "code": "promocion",
+      "name": "Promoción"
+    },
+    {
+      "code": "cumpleanos",
+      "name": "Cumpleaños y fiestas"
+    },
+    {
+      "code": "recien-nacido",
+      "name": "Recién nacido"
+    },
+    {
+      "code": "dia-a-dia",
+      "name": "Día a día"
+    }
   ],
   "products": {
-    "terno-nino-bautizo": ["bautizo"],
-    "terno-nino-bautizo-primera-comunion": ["bautizo", "primera-comunion"],
-    "terno-para-bautizo-y-promocion": ["bautizo", "promocion"],
-    "terno-nino-matrimonio": ["matrimonio"],
-    "terno-para-promocion": ["promocion"],
-    "terno-nino-promocion": ["promocion"],
-
-    "vestido-damita-de-honor": ["matrimonio"],
-    "vestido-blanco-damita": ["matrimonio", "primera-comunion"],
-    "vestido-huntrix-nina": ["cumpleanos"],
-    "vestido-ensueno-2-en-1": ["matrimonio", "cumpleanos"],
-    "vestido-perla-con-dorado": ["matrimonio", "promocion"],
-    "vestido-rosas": ["matrimonio", "cumpleanos"],
-    "vestido-azulino": ["matrimonio", "cumpleanos"],
-
-    "vestido-blanco": ["bautizo", "primera-comunion"],
-    "vestido-blanco-hojitas": ["bautizo", "primera-comunion"],
-    "vestido-blanco-organza": ["bautizo", "primera-comunion"],
-    "vestido-mariposa-agua-marina": ["cumpleanos"],
-    "vestido-mariposas": ["cumpleanos"],
-
-    "ropon-de-hilo-tacto-fino": ["bautizo", "recien-nacido"],
-    "ropon-de-hilo-tacto-clasico": ["bautizo", "recien-nacido"],
-    "overol-de-hilo-tacto": ["recien-nacido"],
-    "polo-cuello-bebe": ["recien-nacido", "dia-a-dia"],
-    "ajuar-rn-plus-nacional": ["recien-nacido"],
-    "colcha-de-hilo-tacto-con-forro": ["recien-nacido"],
-    "ajuar-5-piezas-clasico-rn": ["recien-nacido"],
-    "polo-de-algodon-pima": ["recien-nacido", "dia-a-dia"],
-
-    "casaca-taslan-con-forro": ["dia-a-dia"],
-    "camisa-a-rayas-manga-larga": ["dia-a-dia"],
-    "casaca-jean-manga-franela": ["dia-a-dia"],
-    "polera-over-franela-nino": ["dia-a-dia"],
-    "pantalon-dril-semi-pitillo": ["dia-a-dia"],
-    "casaca-taslan-con-forro-doble": ["dia-a-dia"],
-    "casaca-franela-nino": ["dia-a-dia"],
-    "camisaco-drill-con-forro": ["dia-a-dia"],
-    "camisaco-corduroy-con-forro": ["dia-a-dia"],
-    "camisaco-jean-con-forro": ["dia-a-dia"],
-    "casaca-taslan-cortaviento": ["dia-a-dia"],
-    "pantalon-jean-semi-pitillo": ["dia-a-dia"],
-    "camisa-manga-larga": ["dia-a-dia"],
-    "casaca-taslan-con-forro-nino": ["dia-a-dia"],
-    "pantalon-nino-con-forro": ["dia-a-dia"],
-    "pantalon-dril-nina-con-forro": ["dia-a-dia"],
-    "pantalon-palazo-nina": ["dia-a-dia"],
-    "conjunto-jean-para-ninas": ["dia-a-dia"],
-    "campera-dril-con-forro-peluche": ["dia-a-dia"]
+    "terno-nino-bautizo": [
+      "bautizo"
+    ],
+    "terno-nino-bautizo-primera-comunion": [
+      "bautizo",
+      "primera-comunion"
+    ],
+    "terno-para-promocion": [
+      "promocion"
+    ],
+    "vestido-blanco-damita": [
+      "matrimonio",
+      "primera-comunion"
+    ],
+    "vestido-huntrix-nina": [
+      "cumpleanos"
+    ],
+    "vestido-blanco": [
+      "bautizo",
+      "primera-comunion"
+    ],
+    "vestido-blanco-hojitas": [
+      "bautizo",
+      "primera-comunion"
+    ],
+    "ropon-de-hilo-tacto-fino": [
+      "bautizo",
+      "recien-nacido"
+    ],
+    "ropon-de-hilo-tacto-clasico": [
+      "bautizo",
+      "recien-nacido"
+    ],
+    "overol-de-hilo-tacto": [
+      "recien-nacido"
+    ],
+    "polo-de-algodon-pima": [
+      "recien-nacido",
+      "dia-a-dia"
+    ],
+    "camisa-a-rayas-manga-larga": [
+      "dia-a-dia"
+    ],
+    "casaca-jean-manga-franela": [
+      "dia-a-dia"
+    ],
+    "casaca-taslan-cortaviento": [
+      "dia-a-dia"
+    ],
+    "camisa-manga-larga": [
+      "dia-a-dia"
+    ],
+    "pantalon-palazo-nina": [
+      "dia-a-dia"
+    ],
+    "conjunto-jean-para-ninas": [
+      "dia-a-dia"
+    ]
   }
 }

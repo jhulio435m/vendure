@@ -11,7 +11,8 @@ import {garmentSvg} from './angibell-art.mjs';
 if (env.APP_ENV !== 'local') throw new Error('Local provisioning only');
 const DIR = 'scripts/angibell-catalog';
 const account = JSON.parse(readFileSync('var/angibell-account.json', 'utf8'));
-const PRODUCTS = JSON.parse(readFileSync(`${DIR}/productos.json`, 'utf8'));
+// Solo prendas con foto real: las que no la tienen no se publican.
+const PRODUCTS = JSON.parse(readFileSync(`${DIR}/productos.json`, 'utf8')).filter(product => product.photo);
 const es = (name, extra = {}) => [{languageCode: 'es', name, ...extra}];
 
 // Categoría del catálogo → faceta + colección (en el orden de la portada).
