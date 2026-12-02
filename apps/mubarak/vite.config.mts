@@ -6,6 +6,6 @@ import {pathToFileURL} from 'node:url';
 export default defineConfig({
     base: '/dashboard/',
     build: {outDir: 'dist/dashboard'},
-    plugins: [vendureDashboardPlugin({vendureConfigPath: pathToFileURL(resolve('src/config.ts')), api: {host: 'http://localhost', port: 3100}, gqlOutputPath: './src/gql'})],
+    plugins: [vendureDashboardPlugin({vendureConfigPath: pathToFileURL(resolve('src/config.ts')), api: {host: 'auto', port: 'auto'}, gqlOutputPath: './src/gql'})],
     resolve: {alias: {'@/gql': resolve('src/gql/graphql.ts')}},
 });
