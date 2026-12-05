@@ -44,3 +44,31 @@ export class ContentPage extends VendureEntity {
 
     @Column({ default: 0 }) position: number;
 }
+
+/**
+ * Página armada con el constructor visual (Puck) de una tienda en un idioma. `slug` vacío = inicio.
+ * El editor guarda en `draft`; `published` es lo que ve el público y solo cambia al publicar.
+ */
+@Entity()
+@Index(['channelId', 'languageCode', 'slug'], { unique: true })
+export class BuilderPage extends VendureEntity {
+    constructor(input?: DeepPartial<BuilderPage>) {
+        super();
+        Object.assign(this, input);
+    }
+
+    @Column() channelId: string;
+
+    @Column('varchar') languageCode: LanguageCode;
+
+    @Column({ default: '' }) slug: string;
+
+    @Column() title: string;
+
+    /** Datos de Puck (`{ root, content, zones }`) tal como los deja el editor. */
+    @Column('simple-json') draft: Record<string, unknown>;
+
+    @Column('simple-json', { nullable: true }) published: Record<string, unknown> | null;
+
+    @Column({ type: Date, nullable: true }) publishedAt: Date | null;
+}

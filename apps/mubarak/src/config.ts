@@ -24,7 +24,8 @@ export const config: VendureConfig = {
     apiOptions: {
         hostname: '127.0.0.1', port: Number(process.env.PORT || 3100),
         adminApiPath: 'admin-api', shopApiPath: 'shop-api',
-        cors: { origin: isProd ? [storefrontUrl] : ['http://localhost:3101', 'http://127.0.0.1:3101'], credentials: true },
+        // El editor visual del storefront (/editor) llama a la Admin API desde el navegador.
+        cors: { origin: isProd ? [storefrontUrl] : [...new Set([storefrontUrl, 'http://localhost:3101', 'http://127.0.0.1:3101'])], credentials: true },
         trustProxy: isProd ? 'loopback' : false,
     },
     authOptions: {

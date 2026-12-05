@@ -499,9 +499,84 @@ function PageEditor({id}: {id: string}) {
     );
 }
 
+const builderEditorUrlQuery = graphql(`
+    query BuilderEditorUrl {
+        builderEditorUrl
+        builderPages {
+            id
+            slug
+            title
+            publishedAt
+            hasUnpublishedChanges
+        }
+    }
+`);
+
+/**
+ * Abre el editor visual del storefront con la sesión de este panel: el token va en el #fragmento
+ * (no se envía a ningún servidor ni queda en los registros) y el editor lo quita de la barra al cargar.
+ */
+function VisualEditorLauncher() {
+    const {data, isLoading} = useQuery({queryKey: ['builder-editor-url'], queryFn: () => api.query(builderEditorUrlQuery)});
+    const [missingSession, setMissingSession] = useState(false);
+    const open = () => {
+        const token = localStorage.getItem('vendure-session-token');
+        const channel = localStorage.getItem('vendure-selected-channel-token');
+        if (!data?.builderEditorUrl || !token || !channel) {
+            setMissingSession(true);
+            return;
+        }
+        window.open(`${data.builderEditorUrl}#token=${encodeURIComponent(token)}&channel=${encodeURIComponent(channel)}`, '_blank', 'noopener');
+    };
+    const pages = data?.builderPages ?? [];
+    return (
+        <div className="flex flex-col gap-4">
+            <p className="text-sm text-muted-foreground">
+                Arma la página de inicio y páginas especiales (campañas, temporadas) arrastrando bloques: portada, productos, colecciones,
+                textos, fotos y botón de WhatsApp. Los cambios se guardan como borrador y solo se ven en la tienda al pulsar «Publicar».
+            </p>
+            <div>
+                <Button onClick={open} disabled={isLoading}>
+                    Abrir editor visual
+                </Button>
+            </div>
+            {missingSession && <p className="text-sm text-destructive">No se encontró la sesión del panel. Vuelve a iniciar sesión e inténtalo otra vez.</p>}
+            {pages.length > 0 && (
+                <ul className="divide-y rounded-md border text-sm">
+                    {pages.map(page => (
+                        <li key={page.id} className="flex items-center justify-between gap-4 px-3 py-2">
+                            <span>{page.slug ? page.title : 'Inicio'}</span>
+                            <Badge variant={page.publishedAt ? (page.hasUnpublishedChanges ? 'warning' : 'success') : 'outline'}>
+                                {page.publishedAt ? (page.hasUnpublishedChanges ? 'Cambios sin publicar' : 'Publicada') : 'Borrador'}
+                            </Badge>
+                        </li>
+                    ))}
+                </ul>
+            )}
+        </div>
+    );
+}
+
 defineDashboardExtension({
     navSections: [{id: 'contenido', title: 'Contenido', icon: FileTextIcon, placement: 'top', order: 360}],
     routes: [
+        {
+            path: '/contenido/editor',
+            navMenuItem: {sectionId: 'contenido', id: 'contenido-editor', url: '/contenido/editor', title: 'Editor visual', requiresPermission: PERMISSION},
+            loader: () => ({breadcrumb: 'Contenido · Editor visual'}),
+            component: () => (
+                <Page pageId="contenido-editor">
+                    <PageTitle>Editor visual de la tienda</PageTitle>
+                    <PermissionGuard requires={[PERMISSION]}>
+                        <PageLayout>
+                            <PageBlock column="main" blockId="builder-launcher">
+                                <VisualEditorLauncher />
+                            </PageBlock>
+                        </PageLayout>
+                    </PermissionGuard>
+                </Page>
+            ),
+        },
         {
             path: '/contenido/inicio',
             navMenuItem: {sectionId: 'contenido', id: 'contenido-inicio', url: '/contenido/inicio', title: 'Inicio', requiresPermission: PERMISSION},

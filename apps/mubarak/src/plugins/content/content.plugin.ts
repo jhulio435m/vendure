@@ -8,9 +8,7 @@ import {
     Ctx,
     ID,
     LanguageCode,
-    Logger,
     Permission,
-    PermissionDefinition,
     PluginCommonModule,
     RequestContext,
     Role,
@@ -18,20 +16,18 @@ import {
     UserInputError,
     VendurePlugin,
 } from '@vendure/core';
-import { ContentPage, SiteContent } from './entities';
+import { BuilderPage, ContentPage, SiteContent } from './entities';
 import { CONTENT_FIELDS, CONTENT_TEXT_MAX } from './fields';
+import { BuilderAdminResolver, builderAdminSchema, BuilderService, BuilderShopResolver, builderShopSchema } from './builder';
+import { manageContentPermission, revalidateStorefront } from './shared';
+
+export { manageContentPermission };
 
 /**
  * Contenido editable de la tienda: textos de la página de inicio y páginas informativas.
  * Todo se guarda por canal (cada tienda edita solo lo suyo: el canal sale de la sesión,
  * nunca del input) y por idioma. Tras guardar se avisa al storefront para refrescar su caché.
  */
-export const manageContentPermission = new PermissionDefinition({
-    name: 'ManageContent',
-    description: 'Editar los textos de la página de inicio y las páginas informativas de la propia tienda',
-});
-
-const loggerCtx = 'ContentPlugin';
 const FIELD_TYPES = new Map(CONTENT_FIELDS.map(field => [field.key, field.type]));
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const BODY_MAX = 50_000;
@@ -141,31 +137,6 @@ class ContentService {
     }
 }
 
-/**
- * Pide al storefront que descarte su caché de contenido (POST /api/revalidate). Si falla solo se
- * registra: lo guardado ya está en la base y el storefront lo mostrará al expirar su caché.
- */
-async function revalidateStorefront() {
-    const secret = process.env.REVALIDATION_SECRET;
-    const url = `${(process.env.STOREFRONT_URL || 'http://localhost:3101').replace(/\/$/, '')}/api/revalidate`;
-    if (!secret) {
-        Logger.warn('REVALIDATION_SECRET no está definido: el storefront tardará en mostrar el contenido nuevo', loggerCtx);
-        return;
-    }
-    try {
-        const response = await fetch(url, {
-            method: 'POST',
-            headers: { 'content-type': 'application/json', authorization: `Bearer ${secret}` },
-            body: JSON.stringify({ tags: ['cms', 'footer'] }),
-            signal: AbortSignal.timeout(5000),
-        });
-        if (!response.ok) Logger.warn(`Revalidación del storefront respondió ${response.status}`, loggerCtx);
-        else Logger.verbose('Caché de contenido del storefront revalidada', loggerCtx);
-    } catch (error) {
-        Logger.warn(`No se pudo revalidar el storefront (${url}): ${(error as Error).message}`, loggerCtx);
-    }
-}
-
 @Resolver()
 class ContentAdminResolver {
     constructor(private content: ContentService) {}
@@ -254,10 +225,20 @@ const sharedTypes = gql`
 @VendurePlugin({
     imports: [PluginCommonModule],
     compatibility: '^3.0.0',
-    entities: [SiteContent, ContentPage],
-    providers: [ContentService],
+    entities: [SiteContent, ContentPage, BuilderPage],
+    providers: [ContentService, BuilderService],
     configuration: config => {
         config.authOptions.customPermissions.push(manageContentPermission);
+        // Dominio propio de cada tienda (ej. angibell.pe): el storefront lo usa para saber qué tienda mostrar.
+        config.customFields.Channel.push({
+            name: 'storefrontHost',
+            type: 'string',
+            nullable: true,
+            unique: true,
+            label: [{ languageCode: LanguageCode.es, value: 'Dominio de la tienda' }],
+            description: [{ languageCode: LanguageCode.es, value: 'Sin https:// ni barras, ej. angibell.pe' }],
+            requiresPermission: [Permission.SuperAdmin],
+        });
         return config;
     },
     adminApiExtensions: {
@@ -306,8 +287,9 @@ const sharedTypes = gql`
                 updateContentPage(input: UpdateContentPageInput!): ContentPage!
                 deleteContentPage(id: ID!): Boolean!
             }
+            ${builderAdminSchema}
         `,
-        resolvers: [ContentAdminResolver],
+        resolvers: [ContentAdminResolver, BuilderAdminResolver],
     },
     shopApiExtensions: {
         schema: gql`
@@ -327,8 +309,9 @@ const sharedTypes = gql`
                 contentPages: [ContentPage!]!
                 contentPage(slug: String!): ContentPage
             }
+            ${builderShopSchema}
         `,
-        resolvers: [ContentShopResolver],
+        resolvers: [ContentShopResolver, BuilderShopResolver],
     },
     dashboard: './dashboard/index.tsx',
 })
