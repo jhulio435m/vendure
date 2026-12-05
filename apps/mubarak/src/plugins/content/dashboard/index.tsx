@@ -223,14 +223,9 @@ function HomeContentForm() {
 
     const set = (key: string, value: string) => setValues(current => ({...current, [key]: value}));
 
+    // PageLayout solo reconoce PageBlock como hijos directos: nada de <form> envolviendo los bloques.
     return (
-        <form
-            className="contents"
-            onSubmit={event => {
-                event.preventDefault();
-                save.mutate();
-            }}
-        >
+        <PageLayout>
             <PageBlock column="main" blockId="content-intro">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                     <p className="text-sm text-muted-foreground max-w-2xl">
@@ -239,7 +234,7 @@ function HomeContentForm() {
                     </p>
                     <div className="flex items-center gap-4">
                         <LanguagePicker value={languageCode} onChange={setLanguage} languages={languages} />
-                        <Button type="submit" disabled={save.isPending || isLoading}>
+                        <Button type="button" onClick={() => save.mutate()} disabled={save.isPending || isLoading}>
                             {save.isPending ? 'Guardando…' : 'Guardar cambios'}
                         </Button>
                     </div>
@@ -290,12 +285,12 @@ function HomeContentForm() {
             )}
             {!isLoading && (
                 <PageBlock column="main" blockId="content-save" layout="bare">
-                    <Button type="submit" disabled={save.isPending}>
+                    <Button type="button" onClick={() => save.mutate()} disabled={save.isPending}>
                         {save.isPending ? 'Guardando…' : 'Guardar cambios'}
                     </Button>
                 </PageBlock>
             )}
-        </form>
+        </PageLayout>
     );
 }
 
@@ -508,16 +503,14 @@ defineDashboardExtension({
     navSections: [{id: 'contenido', title: 'Contenido', icon: FileTextIcon, placement: 'top', order: 360}],
     routes: [
         {
-            path: '/contenido',
-            navMenuItem: {sectionId: 'contenido', id: 'contenido-inicio', url: '/contenido', title: 'Inicio', requiresPermission: PERMISSION},
+            path: '/contenido/inicio',
+            navMenuItem: {sectionId: 'contenido', id: 'contenido-inicio', url: '/contenido/inicio', title: 'Inicio', requiresPermission: PERMISSION},
             loader: () => ({breadcrumb: 'Contenido · Inicio'}),
             component: () => (
                 <Page pageId="contenido-inicio">
                     <PageTitle>Textos de la página de inicio</PageTitle>
                     <PermissionGuard requires={[PERMISSION]}>
-                        <PageLayout>
-                            <HomeContentForm />
-                        </PageLayout>
+                        <HomeContentForm />
                     </PermissionGuard>
                 </Page>
             ),
