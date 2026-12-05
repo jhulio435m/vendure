@@ -1,4 +1,5 @@
 import { manageYapePermission } from '../../yape/yape.plugin';
+import { manageContentPermission } from '../../content/content.plugin';
 import { randomUUID } from 'node:crypto';
 import { Injectable } from '@nestjs/common';
 import { Permission } from '@vendure/common/lib/generated-types';
@@ -154,6 +155,7 @@ export class MultivendorService {
                 Permission.UpdateTag,
                 Permission.DeleteTag,
                 manageYapePermission.Permission,
+                manageContentPermission.Permission,
             ],
         });
         await this.administratorService.create(ctx, {

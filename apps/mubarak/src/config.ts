@@ -7,6 +7,7 @@ import { DashboardPlugin } from '@vendure/dashboard/plugin';
 import { AssetServerPlugin } from '@vendure/asset-server-plugin';
 import { MultivendorPlugin } from './plugins/marketplace/multivendor.plugin';
 import { YapePlugin } from './plugins/yape/yape.plugin';
+import { ContentPlugin } from './plugins/content/content.plugin';
 
 // local: simulated payments. production: manual payments (Yape/transferencia) confirmed by an admin.
 const appEnv = process.env.APP_ENV;
@@ -68,5 +69,6 @@ export const config: VendureConfig = {
         DefaultSearchPlugin.init({ bufferUpdates: false, indexStockStatus: true }),
         MultivendorPlugin.init({ platformFeePercent: 0, platformFeeSKU: 'MUBARAK-FEE' }),
         YapePlugin,
+        ContentPlugin,
     ],
 };
