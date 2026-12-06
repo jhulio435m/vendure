@@ -12,7 +12,7 @@ import {
     TransactionalConnection,
     UserInputError,
 } from '@vendure/core';
-import { BuilderPage } from './entities';
+import { BuilderPage, StoreDesign } from './entities';
 import { manageContentPermission, revalidateStorefront } from './shared';
 
 /**
@@ -25,6 +25,7 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 /** Tope del JSON de una página: sobra para decenas de bloques y evita guardar basura enorme. */
 const DATA_MAX_BYTES = 512 * 1024;
 const HOST = /^[a-z0-9.-]+(?::\d+)?$/;
+const THEME = /^[a-z0-9-]{1,40}$/;
 
 interface SavePageInput {
     id?: ID;
@@ -99,6 +100,22 @@ export class BuilderService {
         return true;
     }
 
+    async theme(ctx: RequestContext): Promise<string | null> {
+        const row = await this.connection.getRepository(ctx, StoreDesign).findOne({ where: { channelId: String(ctx.channelId) } });
+        return row?.theme ?? null;
+    }
+
+    async setTheme(ctx: RequestContext, theme: string) {
+        if (!THEME.test(theme)) throw new UserInputError('Tema inválido');
+        const repo = this.connection.getRepository(ctx, StoreDesign);
+        const channelId = String(ctx.channelId);
+        const row = (await repo.findOne({ where: { channelId } })) ?? new StoreDesign({ channelId });
+        row.theme = theme;
+        await repo.save(row);
+        void revalidateStorefront();
+        return theme;
+    }
+
     /** Dominio del storefront → token del canal (custom field `storefrontHost` del canal). */
     async channelForHost(ctx: RequestContext, host: string) {
         const normalized = host.trim().toLowerCase().replace(/^www\./, '');
@@ -150,6 +167,19 @@ export class BuilderAdminResolver {
         return toAdmin(await this.builder.publish(ctx, args.id, args.publish ?? true));
     }
 
+    /** Tema predefinido de la tienda; null = el tema por defecto del storefront. */
+    @Query()
+    @Allow(manageContentPermission.Permission)
+    storeTheme(@Ctx() ctx: RequestContext) {
+        return this.builder.theme(ctx);
+    }
+
+    @Mutation()
+    @Allow(manageContentPermission.Permission)
+    setStoreTheme(@Ctx() ctx: RequestContext, @Args() args: { theme: string }) {
+        return this.builder.setTheme(ctx, args.theme);
+    }
+
     @Mutation()
     @Allow(manageContentPermission.Permission)
     deleteBuilderPage(@Ctx() ctx: RequestContext, @Args() args: { id: ID }) {
@@ -168,6 +198,12 @@ export class BuilderShopResolver {
         const page = await this.builder.findOne(ctx, { slug: args.slug ?? '', languageCode: ctx.languageCode });
         if (!page?.published) return null;
         return { slug: page.slug, title: page.title, data: page.published, publishedAt: page.publishedAt };
+    }
+
+    @Query()
+    @Allow(Permission.Public)
+    storeTheme(@Ctx() ctx: RequestContext) {
+        return this.builder.theme(ctx);
     }
 
     /** Qué tienda corresponde a un dominio. El token del canal no es secreto: viaja en cada petición del navegador. */
@@ -203,8 +239,10 @@ export const builderAdminSchema = gql`
         builderPages(languageCode: LanguageCode): [BuilderPage!]!
         builderPage(id: ID!): BuilderPage
         builderEditorUrl: String!
+        storeTheme: String
     }
     extend type Mutation {
+        setStoreTheme(theme: String!): String!
         saveBuilderPage(input: SaveBuilderPageInput!): BuilderPage!
         publishBuilderPage(id: ID!, publish: Boolean): BuilderPage!
         deleteBuilderPage(id: ID!): Boolean!
@@ -225,5 +263,7 @@ export const builderShopSchema = gql`
     extend type Query {
         builderPage(slug: String): PublishedBuilderPage
         storefrontChannel(host: String!): StorefrontChannel
+        "Tema predefinido elegido por la tienda del canal activo (null = el del storefront por defecto)"
+        storeTheme: String
     }
 `;

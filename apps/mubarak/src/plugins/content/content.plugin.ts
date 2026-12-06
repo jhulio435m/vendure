@@ -16,7 +16,7 @@ import {
     UserInputError,
     VendurePlugin,
 } from '@vendure/core';
-import { BuilderPage, ContentPage, SiteContent } from './entities';
+import { BuilderPage, ContentPage, SiteContent, StoreDesign } from './entities';
 import { CONTENT_FIELDS, CONTENT_TEXT_MAX } from './fields';
 import { BuilderAdminResolver, builderAdminSchema, BuilderService, BuilderShopResolver, builderShopSchema } from './builder';
 import { manageContentPermission, revalidateStorefront } from './shared';
@@ -225,7 +225,7 @@ const sharedTypes = gql`
 @VendurePlugin({
     imports: [PluginCommonModule],
     compatibility: '^3.0.0',
-    entities: [SiteContent, ContentPage, BuilderPage],
+    entities: [SiteContent, ContentPage, BuilderPage, StoreDesign],
     providers: [ContentService, BuilderService],
     configuration: config => {
         config.authOptions.customPermissions.push(manageContentPermission);

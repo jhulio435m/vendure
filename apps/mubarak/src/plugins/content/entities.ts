@@ -72,3 +72,18 @@ export class BuilderPage extends VendureEntity {
 
     @Column({ type: Date, nullable: true }) publishedAt: Date | null;
 }
+
+/** Ajustes de diseño de una tienda (canal): por ahora, el tema predefinido elegido en el editor visual. */
+@Entity()
+@Index(['channelId'], { unique: true })
+export class StoreDesign extends VendureEntity {
+    constructor(input?: DeepPartial<StoreDesign>) {
+        super();
+        Object.assign(this, input);
+    }
+
+    @Column() channelId: string;
+
+    /** Código del tema del storefront (angibell, boutique, mercado…). El storefront valida que exista. */
+    @Column() theme: string;
+}
