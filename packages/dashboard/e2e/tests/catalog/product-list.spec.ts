@@ -1,6 +1,26 @@
 import { expect, test } from '@playwright/test';
 
 import { BaseListPage } from '../../page-objects/list-page.base.js';
+import { openBulkActionsMenu } from '../../utils/bulk-actions.js';
+import {
+    createPriceFactorFixture,
+    selectAssignChannel,
+    typePriceFactor,
+} from '../../utils/price-factor-fixture.js';
+
+async function openBulkAssignDialog(
+    page: import('@playwright/test').Page,
+    fixture: { channelCode: string; productName: string },
+) {
+    const lp = new BaseListPage(page, { path: '/products', title: 'Products', newButtonLabel: 'New Product' });
+    await lp.goto();
+    await lp.expectLoaded();
+    await lp.search(fixture.productName);
+    await lp.getRows().filter({ hasText: fixture.productName }).getByRole('checkbox').click();
+    await openBulkActionsMenu(page);
+    await page.getByRole('menuitem', { name: 'Assign to channel' }).click();
+    return selectAssignChannel(page, fixture.channelCode);
+}
 
 test.describe('Product List', () => {
     const listPage = (page: import('@playwright/test').Page) =>
@@ -307,6 +327,22 @@ test.describe('Product List', () => {
             expect(page2Rows[0]).not.toBe(page1Rows[0]);
         });
 
+        // #6018 — mounting a list page no longer adds a history entry, but a page change by the
+        // user still does, so "back" returns to the previous page of the list
+        test('should return to page 1 when going back after navigating to page 2', async ({ page }) => {
+            const lp = listPage(page);
+            await lp.goto();
+            await lp.expectLoaded();
+            const page1Rows = await lp.getRows().allTextContents();
+
+            await lp.clickNextPage();
+            await expect(page).toHaveURL(/[?&]page=2(&|$)/);
+
+            await page.goBack();
+            await expect(page).toHaveURL(/[?&]page=1(&|$)/);
+            await expect(lp.getRows().first()).toHaveText(page1Rows[0]);
+        });
+
         test('should change rows per page', async ({ page }) => {
             const lp = listPage(page);
             await lp.goto();
@@ -466,6 +502,66 @@ test.describe('Product List', () => {
             await lp.expectRowCount(initialCount);
         });
 
+        // An applied in/notIn filter keeps its values when it is reopened and applied again
+        for (const { label, column, operator, placeholder, values, reopenedValue, badge, appliedBadge } of [
+            {
+                label: 'ID not in',
+                column: /^id$/i,
+                operator: 'is not in',
+                placeholder: 'Enter comma-separated IDs...',
+                values: '1, 2',
+                reopenedValue: /^1,\s*2$/,
+                badge: /^ID not in/,
+                appliedBadge: 'ID not in [ 1 2 ]',
+            },
+            {
+                label: 'name in',
+                column: /^name$/i,
+                operator: 'is in',
+                placeholder: 'Enter comma-separated values...',
+                values: 'Laptop, Tablet',
+                reopenedValue: /^Laptop,\s*Tablet$/,
+                badge: /^Name in/,
+                appliedBadge: 'Name in [ Laptop Tablet ]',
+            },
+        ]) {
+            test(`should keep the values of an applied ${label} filter when it is reopened`, async ({
+                page,
+            }) => {
+                const lp = listPage(page);
+                await lp.goto();
+                await lp.expectLoaded();
+                await lp.expectRowsLoaded();
+
+                await lp.openAddFilterMenu();
+                const dropdown = page.locator('[data-slot="dropdown-menu-content"]');
+                await dropdown.getByRole('menuitem', { name: column }).click();
+
+                const dialog = page.locator('[role="dialog"]');
+                await dialog.getByRole('combobox').click();
+                await page.getByRole('option', { name: operator, exact: true }).click();
+                await dialog.getByPlaceholder(placeholder).fill(values);
+                const filterResponse = page.waitForResponse(
+                    resp => resp.url().includes('/admin-api') && resp.status() === 200,
+                );
+                await dialog.getByRole('button', { name: 'Apply filter' }).click();
+                await filterResponse;
+
+                // Reopen the filter from its badge
+                await page.getByRole('button', { name: badge }).click();
+                await expect(dialog).toBeVisible();
+                await expect(dialog.getByPlaceholder(placeholder)).toHaveValue(reopenedValue);
+
+                // Applying it again must keep the values
+                const reapplyResponse = page.waitForResponse(
+                    resp => resp.url().includes('/admin-api') && resp.status() === 200,
+                );
+                await dialog.getByRole('button', { name: 'Apply filter' }).click();
+                await reapplyResponse;
+                await expect(page.getByRole('button', { name: appliedBadge, exact: true })).toBeVisible();
+            });
+        }
+
         test('should apply a boolean filter', async ({ page }) => {
             const lp = listPage(page);
             await lp.goto();
@@ -497,5 +593,56 @@ test.describe('Product List', () => {
             await page.getByRole('button', { name: 'Clear all' }).click();
             await page.waitForResponse(resp => resp.url().includes('/admin-api') && resp.status() === 200);
         });
+    });
+
+    // #5950 — the price conversion factor must accept values typed after clearing the field
+    test('should assign products to a channel with a typed price conversion factor', async ({ page }) => {
+        const fixture = await createPriceFactorFixture(page, 'list');
+        try {
+            const dialog = await openBulkAssignDialog(page, fixture);
+            const factor = dialog.getByRole('spinbutton');
+            await expect(factor).toHaveValue('1');
+            await factor.clear();
+            await expect(factor).toHaveValue('');
+            await factor.pressSequentially('0.5');
+            await expect(factor).toHaveValue('0.5');
+
+            await dialog.getByRole('button', { name: 'Assign' }).click();
+            await listPage(page).expectSuccessToast();
+            expect(await fixture.priceInChannel()).toBe(500);
+        } finally {
+            await fixture.cleanup();
+        }
+    });
+
+    // #5950 — an invalid price conversion factor must block Assign instead of sending a factor of 1
+    test('should block Assign while the price conversion factor is invalid', async ({ page }) => {
+        const fixture = await createPriceFactorFixture(page, 'list-invalid');
+        try {
+            const dialog = await openBulkAssignDialog(page, fixture);
+            const assign = dialog.getByRole('button', { name: 'Assign' });
+
+            // Negative, and unparseable (reported by the browser as an empty value)
+            for (const text of ['-1', '1e']) {
+                const factor = await typePriceFactor(dialog, text);
+                await expect(factor).toHaveAttribute('aria-invalid', 'true');
+                await expect(assign).toBeDisabled();
+            }
+
+            // An empty field falls back to the default of 1
+            const factor = dialog.getByRole('spinbutton');
+            await factor.clear();
+            await expect(factor).toHaveAttribute('aria-invalid', 'false');
+            await expect(assign).toBeEnabled();
+
+            // A factor of 0 is honoured, as in the Admin API
+            await typePriceFactor(dialog, '0');
+            await expect(assign).toBeEnabled();
+            await assign.click();
+            await listPage(page).expectSuccessToast();
+            expect(await fixture.priceInChannel()).toBe(0);
+        } finally {
+            await fixture.cleanup();
+        }
     });
 });
